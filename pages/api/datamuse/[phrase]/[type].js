@@ -21,8 +21,9 @@ async function handler(request, response) {
                     error: "Missing phrase or type"
                 });
             }
+            const max = request.query.max || '';
             let phrasex = phrase.replace(/ /g, '+');
-            const url = `https://api.datamuse.com/words?${type}=${phrasex}&k=${process.env.DATAMUSE_KEY}`;
+            const url = `https://api.datamuse.com/words?${type}=${phrasex}&max=${max}&k=${process.env.DATAMUSE_KEY}`;
             const res = await fetch(url);
             if (!res.ok) {
                 const errorText = await res.text();
